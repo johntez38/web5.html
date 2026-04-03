@@ -1,0 +1,141 @@
+<html>
+  <head>
+    <title>Residential GPS</title>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+{
+  "name": "residential-gps-app",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router": "^6.0.0",
+    "react-leaflet": "^4.2.1",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "typescript": "^5.0.0"
+  }
+}
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+import { RouterProvider } from "react-router";
+import { router } from "./routes";
+
+export default function App() {
+  return <RouterProvider router={router} />;
+}
+import { RouterProvider } from "react-router";
+import { router } from "./routes";
+
+export default function App() {
+  return <RouterProvider router={router} />;
+}
+import { createBrowserRouter } from "react-router";
+import { HomePage } from "./pages/HomePage";
+
+export const router = createBrowserRouter([
+  { path: "/", Component: HomePage }
+]);
+import { Header } from "../components/Header";
+import { PropertyMap } from "../components/PropertyMap";
+import { PropertyCard } from "../components/PropertyCard";
+import { properties } from "../data/mockData";
+
+export function HomePage() {
+  return (
+    <div>
+      <Header />
+
+      <h1 style={{ textAlign: "center" }}>Find Homes Near You</h1>
+
+      <div style={{ height: "400px" }}>
+        <PropertyMap
+          properties={properties}
+          center={[-1.2921, 36.8219]}
+          onPropertyClick={() => {}}
+        />
+      </div>
+
+      <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+        {properties.map((p) => (
+          <PropertyCard key={p.id} property={p} />
+        ))}
+      </div>
+    </div>
+  );
+}
+export const properties = [
+  {
+    id: 1,
+    name: "2 Bedroom Apartment",
+    location: "Nairobi",
+    price: 25000,
+    bedrooms: 2,
+    bathrooms: 1,
+    lat: -1.2921,
+    lng: 36.8219,
+    images: []
+  },
+  {
+    id: 2,
+    name: "Bedsitter",
+    location: "Westlands",
+    price: 15000,
+    bedrooms: 1,
+    bathrooms: 1,
+    lat: -1.2676,
+    lng: 36.8108,
+    images: []
+  }
+];
+import { MapContainer, TileLayer, Marker } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+
+export function PropertyMap({ properties, center }: any) {
+  return (
+    <MapContainer center={center} zoom={13} style={{ height: "100%" }}>
+      <TileLayer
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+
+      {properties.map((p: any) => (
+        <Marker key={p.id} position={[p.lat, p.lng]} />
+      ))}
+    </MapContainer>
+  );
+}
+export function Header() {
+  return (
+    <header style={{ padding: "10px", background: "#333", color: "white" }}>
+      <h2>DashboardGPS</h2>
+    </header>
+  );
+}
+export function PropertyCard({ property }: any) {
+  return (
+    <div style={{ border: "1px solid #ccc", padding: "10px", width: "200px" }}>
+      <h3>{property.name}</h3>
+      <p>{property.location}</p>
+      <p>KES {property.price}</p>
+    </div>
+  );
+}
